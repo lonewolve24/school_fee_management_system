@@ -1,0 +1,17 @@
+services:
+  docs:
+    image: school_fee_management_system_local_docs
+    container_name: school_fee_management_system_local_docs
+    build:
+      context: .
+      dockerfile: ./compose/local/docs/Dockerfile
+    env_file:
+      - ./.envs/.local/.django
+    volumes:
+      - /app/.venv
+      - ./docs:/docs:z
+      - ./config:/app/config:z
+      - ./school_fee_management_system:/app/school_fee_management_system:z
+    ports:
+      - '9000:9000'
+    command: /start-docs
